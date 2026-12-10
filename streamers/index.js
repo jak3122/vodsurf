@@ -68,6 +68,11 @@ const streamers = [
         title: "Jerma985",
       },
       {
+        username: "2ndJerma",
+        channelId: "UCL7DDQWP6x7wy0O6L5ZIgxg",
+        title: "2ndJerma",
+      },
+      {
         username: "JermaStreamArchive",
         channelId: "UC2oWuUSd3t3t5O3Vxp4lgAA",
         title: "Jerma Stream Archive",
