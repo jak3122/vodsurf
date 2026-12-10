@@ -1,6 +1,7 @@
 "use client";
 import { Flex, useDisclosure } from "@chakra-ui/react";
 import RandomButton from "./RandomButton";
+import HomeButton from "./HomeButton";
 import SettingsButton from "./SettingsButton";
 import Countdown from "./Countdown";
 import SleepTimer from "./SleepTimer";
@@ -35,6 +36,7 @@ export default function Header() {
       borderBottom="5px solid"
       borderBottomColor={streamer.theme.accent}
     >
+      <HomeButton />
       <Flex
         alignItems="center"
         h="full"
