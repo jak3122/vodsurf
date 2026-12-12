@@ -20,6 +20,7 @@ const videoStore = create(
   persist(
     (set) => ({
       videos: [],
+      videosStreamer: null,
       history: [],
 
       fetchVideos: async ({ streamer, settings }) => {
@@ -28,9 +29,11 @@ const videoStore = create(
         set((state) => {
           const h = state.history?.length ? state.history : [];
           const history = [...h, ...videos].slice(-50);
-          return { history, videos };
+          return { history, videos, videosStreamer: streamer };
         });
       },
+
+      clearVideos: () => set({ videos: [], videosStreamer: null }),
 
       isVideoLoading: false,
       setIsVideoLoading: (isVideoLoading) => set({ isVideoLoading }),
