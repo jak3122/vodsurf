@@ -41,3 +41,11 @@ jobs:
 
       - name: Trigger Vercel Rebuild
         run: curl -X POST ${{ secrets.VERCEL_DEPLOY_HOOK }}
+
+      - name: Ping uptime monitor
+        # Dead-man's switch: the monitor alerts when no successful sync arrives within
+        # its period. This is what catches silent failures (a disabled workflow, an
+        # expired API key, a broken deploy hook) that never turn the job red.
+        run: |
+          curl -fsS -m 10 --retry 3 --retry-connrefused \
+            "${{ secrets.HEALTHCHECK_PING_URL }}" > /dev/null

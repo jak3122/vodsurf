@@ -112,11 +112,14 @@ The sync is kicked off by Vercel Cron rather than by a GitHub Actions `schedule`
 2. That route dispatches the `daily-sync.yml` workflow through the GitHub API.
 3. The workflow runs `pnpm sync-full`, uploads `data/vodsurf.db` to the `latest-data` release, and triggers the Vercel deploy hook.
 4. The Vercel build downloads that release asset.
+5. On success the workflow pings the healthchecks.io check, so a missing ping raises an alert instead of the sync silently going quiet.
 
 Required configuration:
 
 - Vercel environment variables: `CRON_SECRET` (Vercel sends it as `Authorization: Bearer <secret>`) and `GH_DISPATCH_TOKEN` (a fine-grained PAT with **Actions: read and write** on this repository).
-- GitHub Actions secrets: `YOUTUBE_API_KEY` and `VERCEL_DEPLOY_HOOK`.
+- GitHub Actions secrets: `YOUTUBE_API_KEY`, `VERCEL_DEPLOY_HOOK`, and `HEALTHCHECK_PING_URL` (the full ping URL, e.g. `https://hc-ping.com/<uuid>`).
+
+The healthchecks.io check should have a period of 1 day with a grace time of 1-2 hours, so a failed or skipped run is reported the same day.
 
 ## Custom streamers
 
