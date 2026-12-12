@@ -104,6 +104,20 @@ To build the sqlite database files from the configured streamers' channels:
 pnpm sync-full
 ```
 
+## Keeping the database up to date
+
+The sync is kicked off by Vercel Cron rather than by a GitHub Actions `schedule`, because scheduled workflows in a public repository are automatically disabled after 60 days without repository activity, which silently stops the sync.
+
+1. Vercel Cron calls `/api/cron/sync` once a day (see `vercel.json`).
+2. That route dispatches the `daily-sync.yml` workflow through the GitHub API.
+3. The workflow runs `pnpm sync-full`, uploads `data/vodsurf.db` to the `latest-data` release, and triggers the Vercel deploy hook.
+4. The Vercel build downloads that release asset.
+
+Required configuration:
+
+- Vercel environment variables: `CRON_SECRET` (Vercel sends it as `Authorization: Bearer <secret>`) and `GH_DISPATCH_TOKEN` (a fine-grained PAT with **Actions: read and write** on this repository).
+- GitHub Actions secrets: `YOUTUBE_API_KEY` and `VERCEL_DEPLOY_HOOK`.
+
 ## Custom streamers
 
 All configuration for the streamers and their channels, names, and theme are handled in `streamers/index.js`.
