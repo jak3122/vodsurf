@@ -106,9 +106,9 @@ pnpm sync-full
 
 ## Keeping the database up to date
 
-The sync is kicked off by Vercel Cron rather than by a GitHub Actions `schedule`, because scheduled workflows in a public repository are automatically disabled after 60 days without repository activity, which silently stops the sync.
+The sync is kicked off by a Vercel schedule rather than by a GitHub Actions `schedule`, because scheduled workflows in a public repository are automatically disabled after 60 days without repository activity, which silently stops the sync.
 
-1. Vercel Cron calls `/api/cron/sync` once a day (see `vercel.json`).
+1. The `daily-sync` schedule in `vercel.json` calls `/api/cron/sync` once a day.
 2. That route dispatches the `daily-sync.yml` workflow through the GitHub API.
 3. The workflow runs `pnpm sync-full`, uploads `data/vodsurf.db` to the `latest-data` release, and triggers the Vercel deploy hook.
 4. The Vercel build downloads that release asset.

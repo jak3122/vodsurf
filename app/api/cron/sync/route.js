@@ -1,4 +1,4 @@
-// Triggered by the Vercel cron job defined in vercel.json. It only kicks off the
+// Triggered by the Vercel schedule defined in vercel.json. It only kicks off the
 // GitHub Actions workflow (workflow_dispatch) and returns immediately; the sync
 // itself runs in Actions, which uploads the database release and redeploys.
 //
