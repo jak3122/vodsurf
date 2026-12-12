@@ -17,30 +17,40 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'pnpm'
 
       - name: Install & Run Sync
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
-          npm install
-          npm run sync-full
+          pnpm install --frozen-lockfile
+          pnpm sync-full
           ls -lh data
 
       - name: Upload to GitHub Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-data
           name: Latest Data (Automated)
           files: data/vodsurf.db
+          overwrite_files: true
+          fail_on_unmatched_files: true
           draft: false
           prerelease: false
 
       - name: Trigger Vercel Rebuild
-        run: curl -X POST ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          curl -fsS -m 30 --retry 3 --retry-connrefused -X POST \
+            "${{ secrets.VERCEL_DEPLOY_HOOK }}" > /dev/null
 
       - name: Ping uptime monitor
         # Dead-man's switch: the monitor alerts when no successful sync arrives within

@@ -15,7 +15,7 @@ const DOWNLOAD_URL =
 console.log("⬇️ Downloading latest database...");
 
 try {
-  const dlOutput = execSync(`curl -L -o "${dbPath}" "${DOWNLOAD_URL}"`, {
+  const dlOutput = execSync(`curl -fL -o "${dbPath}" "${DOWNLOAD_URL}"`, {
     stdio: "inherit",
   });
 
